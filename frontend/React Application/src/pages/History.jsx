@@ -1,6 +1,9 @@
 
 import { useEffect, useState } from "react";
 
+const API_BASE_URL =
+  import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+
 function History() {
   const [history, setHistory] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -13,7 +16,7 @@ function History() {
       setError("");
 
       const response = await fetch(
-        "http://localhost:5000/api/history?limit=50"
+        `${API_BASE_URL}/history?limit=50`
       );
 
       const result = await response.json();
@@ -48,7 +51,7 @@ function History() {
       setError("");
 
       const response = await fetch(
-        `http://localhost:5000/api/history/${id}`,
+        `${API_BASE_URL}/history/${id}`,
         {
           method: "DELETE"
         }

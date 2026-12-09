@@ -1,6 +1,9 @@
 
 import { useState } from "react";
 
+const API_BASE_URL =
+  import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+
 function Quiz() {
   const [topic, setTopic] = useState("");
   const [numberOfQuestions, setNumberOfQuestions] = useState(5);
@@ -29,7 +32,7 @@ function Quiz() {
       setSubmitted(false);
 
       const response = await fetch(
-        "http://localhost:5000/api/generate-quiz",
+        `${API_BASE_URL}/generate-quiz`,
         {
           method: "POST",
           headers: {

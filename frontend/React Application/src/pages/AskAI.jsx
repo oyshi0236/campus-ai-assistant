@@ -1,6 +1,9 @@
 
 import { useState } from "react";
 
+const API_BASE_URL =
+  import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+
 function AskAI() {
   const [question, setQuestion] = useState("");
   const [answer, setAnswer] = useState("");
@@ -24,7 +27,7 @@ function AskAI() {
       setAnswer("");
 
       const response = await fetch(
-        "http://localhost:5000/api/ask",
+        `${API_BASE_URL}/ask`,
         {
           method: "POST",
           headers: {
